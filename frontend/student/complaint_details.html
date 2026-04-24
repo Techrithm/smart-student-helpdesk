@@ -6,39 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaint Details - Smart Helpdesk</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .message-box {
-            padding: 15px;
-            background: whitesmoke;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
-        .message-box.staff {
-            background: #e9ecef;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .message-box.student {
-            background: #f8f9fa;
-            border-left: 4px solid var(--secondary-color);
-        }
-
-        .meta {
-            font-size: 0.85rem;
-            color: #666;
-            margin-bottom: 5px;
-        }
-    </style>
 </head>
 
 <body>
 
     <header>
         <div class="container nav">
-            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span
-                    style="font-size: 0.8rem; color: #666;">(Student)</span></a>
-            <div>
+            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span class="role-tag">Student</span></a>
+            <div class="nav-links">
                 <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
                 <a href="my_complaints.html" class="btn btn-secondary">My Tickets</a>
                 <a href="../../backend/auth/logout.php" class="btn btn-danger">Logout</a>
@@ -46,34 +21,38 @@
         </div>
     </header>
 
-    <div class="container" style="max-width: 800px;">
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="margin: 0;">Complaint #<span id="complaintId"></span></h2>
-                <div>
-                    <span id="priorityBadge"
-                        style="padding: 5px 15px; border-radius: 20px; color: white; font-weight: bold; margin-right: 10px;">Loading...</span>
-                    <span id="statusBadge"
-                        style="padding: 5px 15px; border-radius: 20px; color: white; font-weight: bold;">Loading...</span>
+    <div class="container">
+        <div class="page-header">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <h1 style="margin:0;">Complaint #<span id="complaintId"></span></h1>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span id="priorityBadge" class="badge">Loading...</span>
+                    <span id="statusBadge" class="badge">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="max-width: 820px;">
+            <h3 id="subject" style="margin-bottom: 10px;">Loading...</h3>
+            <div class="ticket-meta">
+                <span>Department: <strong id="department"></strong></span>
+                <span>Date: <strong id="date"></strong></span>
+            </div>
+
+            <div class="description-box">
+                <strong>Description:</strong>
+                <p id="description"></p>
+            </div>
+
+            <div class="discussion-section">
+                <h3>Discussion</h3>
+                <div id="repliesContainer">
+                    <!-- Replies here -->
                 </div>
             </div>
 
-            <h3 id="subject" style="margin-top: 0;">Loading...</h3>
-            <p class="meta">Department: <span id="department"></span> | Date: <span id="date"></span></p>
-
-            <div
-                style="background: #fff; padding: 20px; border: 1px solid #eee; border-radius: 5px; margin-bottom: 30px;">
-                <strong>Description:</strong>
-                <p id="description" style="white-space: pre-wrap; margin-top: 5px;"></p>
-            </div>
-
-            <h3>Discussion</h3>
-            <div id="repliesContainer">
-                <!-- Replies here -->
-            </div>
-
-            <hr>
-            <h4>Add Reply</h4>
+            <hr class="divider">
+            <h4 style="margin-bottom: 14px;">Add Reply</h4>
             <form id="replyForm">
                 <div class="form-group">
                     <textarea id="replyMessage" class="form-control" rows="3" required
@@ -110,11 +89,11 @@
 
                     const badge = document.getElementById('statusBadge');
                     badge.innerText = c.status.toUpperCase();
-                    badge.style.backgroundColor = getStatusColor(c.status);
+                    badge.className = 'badge ' + getStatusClass(c.status);
 
                     const priorityBadge = document.getElementById('priorityBadge');
                     priorityBadge.innerText = (c.priority || 'medium').toLowerCase();
-                    priorityBadge.style.backgroundColor = getPriorityColor(c.priority);
+                    priorityBadge.className = 'badge ' + getPriorityClass(c.priority);
 
                     const container = document.getElementById('repliesContainer');
                     container.innerHTML = '';
@@ -125,17 +104,17 @@
                         const isStaff = r.user_role === 'staff' || r.user_role === 'admin';
                         div.className = `message-box ${isStaff ? 'staff' : 'student'}`;
                         div.innerHTML = `
-                            <div class="meta">
+                            <div class="message-meta">
                                 <strong>${r.user_name} (${r.user_role})</strong> 
                                 - ${new Date(r.created_at).toLocaleString()}
                             </div>
-                            <div>${r.message}</div>
+                            <div class="message-body">${r.message}</div>
                         `;
                         container.appendChild(div);
                     });
 
                     if (replies.length === 0) {
-                        container.innerHTML = '<p style="color: #777; font-style: italic;">No replies yet.</p>';
+                        container.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No replies yet.</p>';
                     }
 
                 } else {
@@ -165,18 +144,18 @@
             } catch (e) { console.error(e); }
         });
 
-        function getStatusColor(status) {
-            if (status === 'pending') return '#8B0000'; // dark red
-            if (status === 'in_progress') return '#ffc107';
-            if (status === 'resolved') return '#006400'; // dark green
-            return '#6c757d';
+        function getStatusClass(status) {
+            if (status === 'pending') return 'badge-pending';
+            if (status === 'in_progress') return 'badge-progress';
+            if (status === 'resolved') return 'badge-resolved';
+            return '';
         }
 
-        function getPriorityColor(priority) {
-            if (priority === 'high') return '#FF0000';    // brightest red
-            if (priority === 'medium') return '#fd7e14';  // orange
-            if (priority === 'low') return '#4CBB17';     // kelly green
-            return '#6c757d';
+        function getPriorityClass(priority) {
+            if (priority === 'high') return 'badge-high';
+            if (priority === 'medium') return 'badge-medium';
+            if (priority === 'low') return 'badge-low';
+            return '';
         }
 
         loadDetails();

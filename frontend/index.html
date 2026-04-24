@@ -5,20 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Student Helpdesk</title>
-    <!-- Corrected path relative to frontend/ folder -->
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-
-        .hero-text {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: #2b2d42;
-        }
-    </style>
 </head>
 
 <body>
@@ -30,49 +17,46 @@
     </header>
 
     <div class="container">
-        <div class="hero-text">
+        <div class="hero">
             <h1>Welcome to Smart Student Helpdesk</h1>
             <p>Efficiently track and resolve campus issues. Select your role to continue.</p>
         </div>
 
-        <div class="role-select">
+        <div class="role-grid">
+
             <!-- Student Card -->
             <div class="role-card">
-                <div>
-                    <h2>👨‍🎓 Student</h2>
-                    <p>Raise tickets, track status, and chat with staff.</p>
-                </div>
-                <div>
+                <span class="role-icon">👨‍🎓</span>
+                <h2>Student</h2>
+                <p>Raise tickets, track status, and chat with staff.</p>
+                <div class="card-actions">
                     <a href="student/login.html" class="btn">Login</a>
-                    <div style="margin-top: 15px;">
-                        <a href="student/register.html" style="color: var(--primary); font-weight: 500;">New User?
-                            Register</a>
+                    <div class="register-link">
+                        New User? <a href="student/register.html">Register</a>
                     </div>
                 </div>
             </div>
 
             <!-- Staff Card -->
             <div class="role-card">
-                <div>
-                    <h2>👨‍🏫 Staff</h2>
-                    <p>Manage department complaints and provide solutions.</p>
-                </div>
-                <div>
-                    <a href="staff/login.html" class="btn btn-secondary"
-                        style="background-color: var(--secondary);">Login</a>
+                <span class="role-icon">👨‍🏫</span>
+                <h2>Staff</h2>
+                <p>Manage department complaints and provide solutions.</p>
+                <div class="card-actions">
+                    <a href="staff/login.html" class="btn btn-secondary">Login</a>
                 </div>
             </div>
 
             <!-- Admin Card -->
             <div class="role-card">
-                <div>
-                    <h2>⚙️ Admin</h2>
-                    <p>Manage users, departments, and oversee system.</p>
-                </div>
-                <div>
-                    <a href="admin/login.html" class="btn btn-dark">Login</a>
+                <span class="role-icon">⚙️</span>
+                <h2>Admin</h2>
+                <p>Manage users, departments, and oversee system.</p>
+                <div class="card-actions">
+                    <a href="admin/login.html" class="btn btn-secondary">Login</a>
                 </div>
             </div>
+
         </div>
     </div>
 
@@ -114,7 +98,7 @@
                         btn.classList.add('btn-success');
 
                         // Hide register link if exists (Student card)
-                        const registerDiv = card.querySelector('div[style*="margin-top"]');
+                        const registerDiv = card.querySelector('.register-link');
                         if (registerDiv) registerDiv.style.display = 'none';
                     }
                 }

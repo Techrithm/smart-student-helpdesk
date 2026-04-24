@@ -12,9 +12,8 @@
 
     <header>
         <div class="container nav">
-            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span
-                    style="font-size: 0.8rem; color: #666;">(Staff)</span></a>
-            <div>
+            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span class="role-tag">Staff</span></a>
+            <div class="nav-links">
                 <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
                 <a href="complaints_list.html" class="btn">View Tickets</a>
                 <a href="../../backend/auth/logout.php" class="btn btn-danger">Logout</a>
@@ -23,41 +22,47 @@
     </header>
 
     <div class="container">
-        <h1>Staff Dashboard</h1>
+        <div class="page-header">
+            <h1>Staff Dashboard</h1>
+        </div>
 
-        <div class="role-select">
-            <div class="role-card">
-                <h3 id="totalComplaints">0</h3>
-                <p>Total Department Tickets</p>
-                <a href="complaints_list.html" class="btn">Process</a>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalComplaints">0</div>
+                <div class="stat-label">Total Department Tickets</div>
+                <div class="stat-action">
+                    <a href="complaints_list.html" class="btn btn-sm">Process</a>
+                </div>
             </div>
-            <div class="role-card">
-                <h3 id="pendingComplaints">0</h3>
-                <p>Pending</p>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingComplaints">0</div>
+                <div class="stat-label">Pending</div>
             </div>
-            <div class="role-card">
-                <h3 id="inProgressComplaints">0</h3>
-                <p>In Progress</p>
+            <div class="stat-card">
+                <div class="stat-number" id="inProgressComplaints">0</div>
+                <div class="stat-label">In Progress</div>
             </div>
         </div>
 
-        <h2 style="margin-top: 40px;">Recent Pending Tickets</h2>
-        <div id="loading" style="text-align: center;">Loading...</div>
-        <table style="width: 100%; border-collapse: collapse; display: none;" id="complaintTable">
-            <thead>
-                <tr style="background: #f1f1f1; text-align: left;">
-                    <th style="padding: 10px;">ID</th>
-                    <th style="padding: 10px;">Subject</th>
-                    <th style="padding: 10px;">Student</th>
-                    <th style="padding: 10px;">Status</th>
-                    <th style="padding: 10px;">Date</th>
-                    <th style="padding: 10px;">Action</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <!-- Rows here -->
-            </tbody>
-        </table>
+        <h2 style="margin-bottom: 16px;">Recent Pending Tickets</h2>
+        <div id="loading" class="loading-text">Loading...</div>
+        <div class="table-wrapper" id="tableWrapper" style="display:none;">
+            <table id="complaintTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject</th>
+                        <th>Student</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows here -->
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
@@ -78,23 +83,22 @@
                     document.getElementById('inProgressComplaints').innerText = complaints.filter(c => c.status === 'in_progress').length;
 
                     document.getElementById('loading').style.display = 'none';
-                    const table = document.getElementById('complaintTable');
+                    const tableWrapper = document.getElementById('tableWrapper');
                     const tbody = document.getElementById('tableBody');
 
                     const pending = complaints.filter(c => c.status === 'pending');
 
                     if (pending.length > 0) {
-                        table.style.display = 'table';
+                        tableWrapper.style.display = 'block';
                         pending.slice(0, 5).forEach(c => {
                             const tr = document.createElement('tr');
-                            tr.style.borderBottom = '1px solid #ddd';
                             tr.innerHTML = `
-                                <td style="padding: 10px;">#${c.id}</td>
-                                <td style="padding: 10px;">${c.subject}</td>
-                                <td style="padding: 10px;">${c.student_name || 'N/A'}</td>
-                                <td style="padding: 10px;"><span style="padding: 5px 10px; border-radius: 4px; background: ${getStatusColor(c.status)}; color: white;">${c.status}</span></td>
-                                <td style="padding: 10px;">${new Date(c.created_at).toLocaleDateString()}</td>
-                                <td style="padding: 10px;"><a href="complaint_action.html?id=${c.id}" class="btn" style="padding: 5px 10px; font-size: 0.8rem;">Action</a></td>
+                                <td>#${c.id}</td>
+                                <td>${c.subject}</td>
+                                <td>${c.student_name || 'N/A'}</td>
+                                <td><span class="badge ${getStatusClass(c.status)}">${c.status}</span></td>
+                                <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                                <td><a href="complaint_action.html?id=${c.id}" class="btn btn-sm">Action</a></td>
                             `;
                             tbody.appendChild(tr);
                         });
@@ -107,11 +111,11 @@
             } catch (e) { console.error(e); }
         }
 
-        function getStatusColor(status) {
-            if (status === 'pending') return '#8B0000'; // dark red
-            if (status === 'in_progress') return '#ffc107';
-            if (status === 'resolved') return '#006400'; // dark green
-            return '#6c757d';
+        function getStatusClass(status) {
+            if (status === 'pending') return 'badge-pending';
+            if (status === 'in_progress') return 'badge-progress';
+            if (status === 'resolved') return 'badge-resolved';
+            return '';
         }
 
         loadDashboard();

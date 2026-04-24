@@ -12,9 +12,8 @@
 
     <header>
         <div class="container nav">
-            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span
-                    style="font-size: 0.8rem; color: #666;">(Student)</span></a>
-            <div>
+            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span class="role-tag">Student</span></a>
+            <div class="nav-links">
                 <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
                 <a href="raise_complaint.html" class="btn">Raise new Ticket</a>
                 <a href="my_complaints.html" class="btn btn-secondary">My Tickets</a>
@@ -23,10 +22,13 @@
         </div>
     </header>
 
-    <div class="container" style="max-width: 600px;">
-        <div class="card">
-            <h2>Raise a New Complaint</h2>
-            <div id="alertBox" style="display: none;" class="alert"></div>
+    <div class="container">
+        <div class="page-header" style="justify-content: center;">
+            <h1>Raise a New Complaint</h1>
+        </div>
+
+        <div class="card" style="max-width: 620px; margin: 0 auto;">
+            <div id="alertBox" class="alert"></div>
 
             <form id="complaintForm">
                 <div class="form-group">
@@ -53,10 +55,10 @@
                         <option value="medium">Medium - Needs attention soon</option>
                         <option value="high">High - Urgent, needs immediate action</option>
                     </select>
-                    <small style="color: #666;">Auto-detect assigns priority based on issue type (e.g., water issues =
+                    <small class="form-hint">Auto-detect assigns priority based on issue type (e.g., water issues =
                         High)</small>
                 </div>
-                <button type="submit" class="btn" style="width: 100%;">Submit Complaint</button>
+                <button type="submit" class="btn btn-block">Submit Complaint</button>
             </form>
         </div>
     </div>

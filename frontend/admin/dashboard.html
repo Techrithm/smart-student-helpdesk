@@ -12,9 +12,8 @@
 
     <header>
         <div class="container nav">
-            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span
-                    style="font-size: 0.8rem; color: #666;">(Admin)</span></a>
-            <div>
+            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span class="role-tag">Admin</span></a>
+            <div class="nav-links">
                 <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
                 <a href="departments.html" class="btn btn-secondary">Departments</a>
                 <a href="users.html" class="btn btn-secondary">Users</a>
@@ -25,24 +24,26 @@
     </header>
 
     <div class="container">
-        <h1>System Overview</h1>
+        <div class="page-header">
+            <h1>System Overview</h1>
+        </div>
 
-        <div class="role-select">
-            <div class="role-card">
-                <h3 id="totalComplaints">0</h3>
-                <p>Total Complaints</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalComplaints">0</div>
+                <div class="stat-label">Total Complaints</div>
             </div>
-            <div class="role-card">
-                <h3 id="pendingComplaints">0</h3>
-                <p>Pending Tickets</p>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingComplaints">0</div>
+                <div class="stat-label">Pending Tickets</div>
             </div>
-            <div class="role-card">
-                <h3 id="resolvedComplaints">0</h3>
-                <p>Resolved</p>
+            <div class="stat-card">
+                <div class="stat-number" id="resolvedComplaints">0</div>
+                <div class="stat-label">Resolved</div>
             </div>
-            <div class="role-card">
-                <h3 id="usersCount">0</h3>
-                <p>Total Users</p>
+            <div class="stat-card">
+                <div class="stat-number" id="usersCount">0</div>
+                <div class="stat-label">Total Users</div>
             </div>
         </div>
     </div>

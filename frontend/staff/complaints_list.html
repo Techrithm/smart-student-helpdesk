@@ -12,9 +12,8 @@
 
     <header>
         <div class="container nav">
-            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span
-                    style="font-size: 0.8rem; color: #666;">(Staff)</span></a>
-            <div>
+            <a href="/smart-student-helpdesk/" class="logo">SmartHelpdesk <span class="role-tag">Staff</span></a>
+            <div class="nav-links">
                 <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
                 <a href="complaints_list.html" class="btn">View Tickets</a>
                 <a href="../../backend/auth/logout.php" class="btn btn-danger">Logout</a>
@@ -23,25 +22,29 @@
     </header>
 
     <div class="container">
-        <h1>All Department Tickets</h1>
+        <div class="page-header">
+            <h1>All Department Tickets</h1>
+        </div>
 
-        <div id="loading" style="text-align: center;">Loading...</div>
-        <table style="width: 100%; border-collapse: collapse; display: none;" id="complaintTable">
-            <thead>
-                <tr style="background: #f1f1f1; text-align: left;">
-                    <th style="padding: 10px;">ID</th>
-                    <th style="padding: 10px;">Subject</th>
-                    <th style="padding: 10px;">Student</th>
-                    <th style="padding: 10px;">Priority</th>
-                    <th style="padding: 10px;">Status</th>
-                    <th style="padding: 10px;">Date</th>
-                    <th style="padding: 10px;">Action</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <!-- Rows here -->
-            </tbody>
-        </table>
+        <div id="loading" class="loading-text">Loading...</div>
+        <div class="table-wrapper" id="tableWrapper" style="display:none;">
+            <table id="complaintTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Subject</th>
+                        <th>Student</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows here -->
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
@@ -53,22 +56,21 @@
                 if (result.status === 'success') {
                     const complaints = result.data;
                     document.getElementById('loading').style.display = 'none';
-                    const table = document.getElementById('complaintTable');
+                    const tableWrapper = document.getElementById('tableWrapper');
                     const tbody = document.getElementById('tableBody');
 
                     if (complaints.length > 0) {
-                        table.style.display = 'table';
+                        tableWrapper.style.display = 'block';
                         complaints.forEach(c => {
                             const tr = document.createElement('tr');
-                            tr.style.borderBottom = '1px solid #ddd';
                             tr.innerHTML = `
-                                <td style="padding: 10px;">#${c.id}</td>
-                                <td style="padding: 10px;">${c.subject}</td>
-                                <td style="padding: 10px;">${c.student_name || 'N/A'}</td>
-                                <td style="padding: 10px;"><span style="padding: 5px 10px; border-radius: 4px; background: ${getPriorityColor(c.priority)}; color: white;">${(c.priority || 'medium').toLowerCase()}</span></td>
-                                <td style="padding: 10px;"><span style="padding: 5px 10px; border-radius: 4px; background: ${getStatusColor(c.status)}; color: white;">${c.status}</span></td>
-                                <td style="padding: 10px;">${new Date(c.created_at).toLocaleDateString()}</td>
-                                <td style="padding: 10px;"><a href="complaint_action.html?id=${c.id}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">View/Reply</a></td>
+                                <td>#${c.id}</td>
+                                <td>${c.subject}</td>
+                                <td>${c.student_name || 'N/A'}</td>
+                                <td><span class="badge ${getPriorityClass(c.priority)}">${(c.priority || 'medium').toLowerCase()}</span></td>
+                                <td><span class="badge ${getStatusClass(c.status)}">${c.status}</span></td>
+                                <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                                <td><a href="complaint_action.html?id=${c.id}" class="btn btn-sm btn-secondary">View/Reply</a></td>
                             `;
                             tbody.appendChild(tr);
                         });
@@ -82,18 +84,18 @@
             }
         }
 
-        function getStatusColor(status) {
-            if (status === 'pending') return '#8B0000'; // dark red
-            if (status === 'in_progress') return '#ffc107';
-            if (status === 'resolved') return '#006400'; // dark green
-            return '#6c757d';
+        function getStatusClass(status) {
+            if (status === 'pending') return 'badge-pending';
+            if (status === 'in_progress') return 'badge-progress';
+            if (status === 'resolved') return 'badge-resolved';
+            return '';
         }
 
-        function getPriorityColor(priority) {
-            if (priority === 'high') return '#FF0000';    // brightest red
-            if (priority === 'medium') return '#fd7e14';  // orange
-            if (priority === 'low') return '#4CBB17';     // kelly green
-            return '#6c757d';
+        function getPriorityClass(priority) {
+            if (priority === 'high') return 'badge-high';
+            if (priority === 'medium') return 'badge-medium';
+            if (priority === 'low') return 'badge-low';
+            return '';
         }
 
         loadComplaints();
