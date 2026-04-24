@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS complaints (
     description TEXT NOT NULL,
     priority ENUM('low', 'medium', 'high') DEFAULT 'medium',
     status ENUM('pending', 'in_progress', 'resolved') DEFAULT 'pending',
+    is_anonymous TINYINT(1) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE

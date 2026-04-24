@@ -94,7 +94,8 @@ try {
                 $stmt->execute([$user_id]);
             } elseif ($role === 'staff') {
                  $stmt = $conn->query("
-                    SELECT c.*, d.name as department_name, u.name as student_name 
+                    SELECT c.*, d.name as department_name, 
+                    IF(c.is_anonymous=1, 'Anonymous', u.name) as student_name 
                     FROM complaints c 
                     JOIN departments d ON c.department_id = d.id
                     JOIN users u ON c.user_id = u.id
@@ -154,6 +155,11 @@ try {
                  exit;
             }
             
+            // Hide identity for staff if anonymous
+            if ($role === 'staff' && $complaint['is_anonymous'] == 1) {
+                $complaint['student_name'] = 'Anonymous';
+            }
+            
             // Fetch replies
             $stmt = $conn->prepare("
                 SELECT r.*, u.name as user_name, u.role as user_role 
@@ -164,6 +170,15 @@ try {
             ");
             $stmt->execute([$id]);
             $replies = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+            // Hide reply author identity for staff if complaint is anonymous
+            if ($role === 'staff' && $complaint['is_anonymous'] == 1) {
+                foreach ($replies as &$reply) {
+                    if ($reply['user_role'] === 'student') {
+                        $reply['user_name'] = 'Anonymous';
+                    }
+                }
+            }
             
             echo json_encode([
                 'status' => 'success', 
@@ -185,6 +200,7 @@ try {
             $subject = $data['subject'];
             $desc = $data['description'];
             $priority = $data['priority'] ?? null;
+            $is_anonymous = !empty($data['is_anonymous']) ? 1 : 0;
             
             // Auto-detect priority based on keywords if not explicitly set or if set to 'auto'
             if (empty($priority) || $priority === 'auto') {
@@ -202,8 +218,8 @@ try {
             }
             
             // Explicitly prepare query with priority column now guaranteed to exist
-            $stmt = $conn->prepare("INSERT INTO complaints (user_id, department_id, subject, description, priority) VALUES (?, ?, ?, ?, ?)");
-            if ($stmt->execute([$user_id, $dept_id, $subject, $desc, $priority])) {
+            $stmt = $conn->prepare("INSERT INTO complaints (user_id, department_id, subject, description, priority, is_anonymous) VALUES (?, ?, ?, ?, ?, ?)");
+            if ($stmt->execute([$user_id, $dept_id, $subject, $desc, $priority, $is_anonymous])) {
                 echo json_encode(['status' => 'success', 'message' => 'Complaint Raised', 'priority' => $priority]);
             } else {
                  echo json_encode(['status' => 'error', 'message' => 'Failed to raise complaint']);

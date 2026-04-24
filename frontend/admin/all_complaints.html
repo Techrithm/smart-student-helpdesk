@@ -69,7 +69,7 @@
                             tr.innerHTML = `
                                 <td>#${c.id}</td>
                                 <td>${c.subject}</td>
-                                <td>${c.student_name || 'N/A'}</td>
+                                <td>${c.student_name || 'N/A'} ${c.is_anonymous == 1 ? '<span class="badge" style="background:var(--bg-card); color:var(--text-muted); border: 1px solid var(--border-color);">Anonymous</span>' : ''}</td>
                                 <td>${c.department_name}</td>
                                 <td><span class="badge ${getPriorityClass(c.priority)}">${(c.priority || 'medium').toLowerCase()}</span></td>
                                 <td><span class="badge ${getStatusClass(c.status)}">${c.status}</span></td>

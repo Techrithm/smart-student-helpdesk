@@ -90,7 +90,7 @@
 
                     document.getElementById('complaintId').innerText = c.id;
                     document.getElementById('subject').innerText = c.subject;
-                    document.getElementById('studentName').innerText = c.student_name;
+                    document.getElementById('studentName').innerHTML = c.student_name + (c.is_anonymous == 1 ? ' <span class="badge" style="background:var(--bg-card); color:var(--text-muted); border: 1px solid var(--border-color);">Anonymous</span>' : '');
                     document.getElementById('department').innerText = c.department_name;
                     document.getElementById('date').innerText = new Date(c.created_at).toLocaleString();
                     document.getElementById('description').innerText = c.description;
@@ -135,6 +135,7 @@
                 const result = await response.json();
                 if (result.status === 'success') {
                     alert('Status Updated!');
+                    window.location.href = 'all_complaints.html';
                 } else {
                     alert(result.message);
                 }

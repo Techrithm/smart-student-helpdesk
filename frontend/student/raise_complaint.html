@@ -58,6 +58,10 @@
                     <small class="form-hint">Auto-detect assigns priority based on issue type (e.g., water issues =
                         High)</small>
                 </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="is_anonymous" value="1" style="width: auto;">
+                    <label for="is_anonymous" style="margin-bottom: 0; font-weight: normal; font-size: 14px;">Submit anonymously (hide identity from staff)</label>
+                </div>
                 <button type="submit" class="btn btn-block">Submit Complaint</button>
             </form>
         </div>
@@ -85,13 +89,14 @@
             const subject = document.getElementById('subject').value;
             const description = document.getElementById('description').value;
             const priority = document.getElementById('priority').value;
+            const is_anonymous = document.getElementById('is_anonymous').checked ? 1 : 0;
             const alertBox = document.getElementById('alertBox');
 
             try {
                 const response = await fetch('../../backend/complaints/api.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'create', department_id, subject, description, priority })
+                    body: JSON.stringify({ action: 'create', department_id, subject, description, priority, is_anonymous })
                 });
 
                 const result = await response.json();
