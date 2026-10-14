@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 31, 2026 at 03:16 PM
+-- Generation Time: Oct 14, 2026 at 09:41 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -33,20 +33,11 @@ CREATE TABLE `complaints` (
   `department_id` int(11) NOT NULL,
   `subject` varchar(255) NOT NULL,
   `description` text NOT NULL,
+  `priority` enum('low','medium','high') DEFAULT 'medium',
   `status` enum('pending','in_progress','resolved') DEFAULT 'pending',
-  `is_anonymous` tinyint(1) DEFAULT 0,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `is_anonymous` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `complaints`
---
-
-INSERT INTO `complaints` (`id`, `user_id`, `department_id`, `subject`, `description`, `status`, `created_at`) VALUES
-(1, 8, 1, 'gnfn', 'zfdnbzzdfccvdS', 'resolved', '2026-01-30 16:24:09'),
-(2, 10, 1, 'Automated Test Ticket', 'This is a test complaint from the automation script.', 'resolved', '2026-01-30 16:49:17'),
-(3, 10, 1, 'Automated Test Ticket', 'This is a test complaint from the automation script.', 'resolved', '2026-01-30 16:49:45'),
-(4, 11, 1, 'Adgdg', 'hbsjhblucfbefhwaiefce', 'resolved', '2026-01-31 13:58:52');
 
 -- --------------------------------------------------------
 
@@ -61,19 +52,6 @@ CREATE TABLE `complaint_replies` (
   `message` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `complaint_replies`
---
-
-INSERT INTO `complaint_replies` (`id`, `complaint_id`, `user_id`, `message`, `created_at`) VALUES
-(1, 1, 9, 'sdbzdges', '2026-01-30 16:31:05'),
-(2, 2, 9, 'Issue received. Working on it (Automated).', '2026-01-30 16:49:17'),
-(3, 3, 9, 'Issue received. Working on it (Automated).', '2026-01-30 16:49:45'),
-(4, 4, 11, 'fcbdxfndf', '2026-01-31 13:59:30'),
-(5, 4, 11, 'dfgbgzdfb', '2026-01-31 13:59:44'),
-(6, 4, 11, 'sdxbzds', '2026-01-31 14:00:42'),
-(7, 4, 9, 'bdfb ', '2026-01-31 14:01:58');
 
 -- --------------------------------------------------------
 
@@ -111,17 +89,6 @@ CREATE TABLE `status_history` (
   `changed_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `status_history`
---
-
-INSERT INTO `status_history` (`id`, `complaint_id`, `status`, `changed_by`, `changed_at`) VALUES
-(1, 1, 'resolved', 9, '2026-01-30 16:31:02'),
-(2, 2, 'resolved', 9, '2026-01-30 16:49:17'),
-(3, 3, 'resolved', 9, '2026-01-30 16:49:45'),
-(4, 4, 'pending', 9, '2026-01-31 14:02:02'),
-(5, 4, 'resolved', 9, '2026-01-31 14:02:08');
-
 -- --------------------------------------------------------
 
 --
@@ -143,10 +110,8 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
 (1, 'System Admin', 'admin@helpdesk.com', '$2y$10$87qLuforpB23EHSCULFJiuxGCnoKhTRM9MZr8oViwEiCNhS8LIHSy', 'admin', '2026-01-30 15:38:38'),
-(8, 'zdb', 'abc@gmail.com', '$2y$10$7Az.Y5LFqrbtI.AYElBt3.iNPMy3pXy1hkDoAttyGtKMxNyOBO/li', 'student', '2026-01-30 16:23:43'),
 (9, 'IT Staff', 'itstaff@helpdesk.com', '$2y$10$JHt07r4Xzz0URH0CfA1Csu.4h4.Fppwr6.tOILf6dT/CeTpzDf/Mi', 'staff', '2026-01-30 16:29:02'),
-(10, 'John Student', 'student@helpdesk.com', '$2y$10$UOb2J2nITuO6/jAxmUqRZOkHZW.KODPWqvFYi5ci3dLRH43hZ4sky', 'student', '2026-01-30 16:29:03'),
-(11, 'aryan', 'aryan@gmail.com', '$2y$10$FZCS76TC7TAURIqLgAxtu.WPeDhyPRzby/1KvnvjuyFApqb2N4f/6', 'student', '2026-01-31 13:58:24');
+(17, 'Student', 'student@helpdesk.com', '$2y$10$DcW9zk3viZFMh45HHR.Ad.Fn0PDXAZrqNtvTLGXHHxbxepSO0qk0K', 'student', '2026-08-30 10:23:47');
 
 --
 -- Indexes for dumped tables
@@ -198,13 +163,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `complaints`
 --
 ALTER TABLE `complaints`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `complaint_replies`
 --
 ALTER TABLE `complaint_replies`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `departments`
@@ -216,13 +181,13 @@ ALTER TABLE `departments`
 -- AUTO_INCREMENT for table `status_history`
 --
 ALTER TABLE `status_history`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- Constraints for dumped tables
