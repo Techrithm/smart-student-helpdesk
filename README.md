@@ -136,8 +136,6 @@ Student / IT Staff / Admin
  replies and status history
 ```
 
-Protected actions should be validated on the server, not only through client-side JavaScript.
-
 ## Database Design
 
 The database is named `smart_student_helpdesk` and includes these main tables:
@@ -150,7 +148,6 @@ The database is named `smart_student_helpdesk` and includes these main tables:
 | `complaint_replies` | Stores replies associated with complaints |
 | `status_history` | Records complaint status changes |
 
-The SQL file in the repository can be imported into a local MySQL database to create the tables and load the included sample data.
 
 ## User Roles
 
@@ -221,7 +218,7 @@ Password: (empty)
 Database: smart_student_helpdesk
 ```
 
-Change these settings if your local MySQL setup uses different credentials. Do not commit real credentials to the repository.
+Change these settings if your local MySQL setup uses different credentials.
 
 ### 5. Run the Application
 
@@ -229,15 +226,13 @@ Open [http://localhost/smart-student-helpdesk/](http://localhost/smart-student-h
 
 ## Demo Accounts
 
-Use only the sample accounts included with the project. Confirm the credentials in the SQL file before publishing them here.
+Use the sample accounts included with the project.
 
 | Role | Demo email | Password |
 |---|---|---|
 | Administrator | admin@helpdesk.com | admin123 |
 | IT Staff | itstaff@helpdesk.com | staff123 |
 | Student | student@helpdesk.com | student123 |
-
-Only publish dummy credentials created specifically for this project. Never publish real user credentials or passwords reused on other services.
 
 ## Future Enhancements
 
@@ -251,8 +246,6 @@ Possible improvements for future versions include:
 - More detailed complaint analytics
 - Automated testing and deployment
 
-These are potential extensions, not claims about the current implementation.
-
 ## Limitations
 
 - The setup described here requires a local PHP and MySQL environment.
@@ -263,4 +256,4 @@ These are potential extensions, not claims about the current implementation.
 
 ## License
 
-This repository is intended for educational and learning purposes. If you want others to reuse, modify, or distribute the code, add an appropriate open-source license to the repository.
+This repository is intended for educational and learning purposes.
