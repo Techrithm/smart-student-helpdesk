@@ -1,5 +1,23 @@
 # Smart Student Helpdesk
 
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://i.postimg.cc/Wpmm1Z16/header-dark.png"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://i.postimg.cc/gJFRYcF9/header-light.png"
+  />
+  <img
+    alt="Smart Student Helpdesk"
+    src="https://i.postimg.cc/KzwWcMcm/social-preview-light.png"
+    width="100%"
+  />
+</picture>
+
+
 > A web-based complaint management system that helps students submit complaints, track their status, and communicate with the team responsible for resolving them.
 
 [![Project](https://img.shields.io/badge/Project-Smart%20Student%20Helpdesk-blue)](https://github.com/Techrithm/smart-student-helpdesk)
@@ -23,7 +41,6 @@
 - [Database Design](#database-design)
 - [User Roles](#user-roles)
 - [Installation and Setup](#installation-and-setup)
-- [Running the Project](#running-the-project)
 - [Demo Accounts](#demo-accounts)
 - [Future Enhancements](#future-enhancements)
 - [Limitations](#limitations)
